@@ -15,6 +15,27 @@ app.get("/", (req, res) => {
 
 app.use("/trip", tripRoutes);
 
+const { testDatabaseConnection } = require("./services/tripService");
+
+app.get("/test-db", async (req, res) => {
+    try {
+        const data = await testDatabaseConnection();
+
+        res.json({
+            success: true,
+            message: "Database connected successfully",
+            data
+        });
+    } catch (error) {
+        console.error("Database error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed"
+        });
+    }
+});
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
