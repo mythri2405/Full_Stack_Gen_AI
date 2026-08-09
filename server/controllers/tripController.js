@@ -99,16 +99,49 @@ const deleteTripController = async (req, res) => {
     }
 };
 
-const generateTrip = (req, res) => {
-    res.json({
-        success: true,
-        message: "Trip generated successfully",
-        trip: {
-            destination: "Delhi",
-            days: 3,
-            budget: 20000
+const generateTrip = async (req, res) => {
+    try {
+        const {
+            destination,
+            budget,
+            days,
+            people,
+            transport,
+            food_preference,
+            travel_style,
+            interests
+        } = req.body;
+
+        if (!destination || !days || !budget) {
+            return res.status(400).json({
+                success: false,
+                message: "Destination, days and budget are required"
+            });
         }
-    });
+
+        res.status(200).json({
+            success: true,
+            message: "Trip details received successfully",
+            input: {
+                destination,
+                budget,
+                days,
+                people,
+                transport,
+                food_preference,
+                travel_style,
+                interests
+            }
+        });
+
+    } catch (error) {
+        console.error("Generate trip error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to generate trip"
+        });
+    }
 };
 
 module.exports = {
