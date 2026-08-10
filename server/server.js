@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 
 const aiRoutes = require("./routes/aiRoutes");
+const weatherRoutes = require("./routes/weatherRoutes");
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 
 // AI Trip Routes
 app.use("/api/trips", aiRoutes);
+app.use("/api/weather", weatherRoutes);
 
 // Test route
 app.get("/", (req, res) => {
